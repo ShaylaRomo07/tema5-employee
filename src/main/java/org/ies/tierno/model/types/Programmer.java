@@ -2,6 +2,9 @@ package org.ies.tierno.model.types;
 
 import org.ies.tierno.model.Employee;
 
+import java.util.Arrays;
+import java.util.Objects;
+
 public class Programmer extends Employee {
     private String[] programmingLanguages;
     private String proyect;
@@ -10,6 +13,35 @@ public class Programmer extends Employee {
         super(nif, name, surname, hoursWork);
         this.programmingLanguages = programmingLanguage;
         this.proyect = proyect;
+    }
+
+    public String[] getProgrammingLanguages() {
+        return programmingLanguages;
+    }
+
+    public void setProgrammingLanguages(String[] programmingLanguages) {
+        this.programmingLanguages = programmingLanguages;
+    }
+
+    public String getProyect() {
+        return proyect;
+    }
+
+    public void setProyect(String proyect) {
+        this.proyect = proyect;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        Programmer that = (Programmer) o;
+        return Objects.deepEquals(programmingLanguages, that.programmingLanguages) && Objects.equals(proyect, that.proyect);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), Arrays.hashCode(programmingLanguages), proyect);
     }
 
     @Override

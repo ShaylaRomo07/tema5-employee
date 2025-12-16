@@ -14,6 +14,7 @@ public class TechnologyDirector extends Employee {
         System.out.println("Nombre: " + surname + ", " + name);
         System.out.println("Horas trabajadas: " + hoursWork);
     }
+
     @Override
     public void move(int hours) {
         showInfo();
